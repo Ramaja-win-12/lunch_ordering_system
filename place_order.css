@@ -1,0 +1,171 @@
+:root {
+    --accent: #061a13;
+    --accent-dark: #10704f;
+    --muted: #6b7a80;
+    --card: #ffffff;
+    --bg: #f5faf7;
+}
+
+body {
+    background-color: #6b7a80;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.content-order{
+    background-color:none; 
+    margin-left: 2.5%;
+    margin-right: 2.5%;
+}
+.header {
+    width: 100%;
+    margin: 0 auto;
+    background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+    text-align: center;
+    padding-top: 50px;
+    height: 40px;
+    border-radius: 10px;
+    color: white;
+}
+
+.content {
+    background-color: white;
+    margin: 0 auto;
+    border-radius: 10px;
+    padding-bottom: 30px;
+}
+
+.container-order {
+    display: flex;
+    gap: 40px;
+    padding: 20px 20px 0 10px;
+    margin: 10px 2.5%;
+}
+
+.left-order,
+.right-order {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.left-order {
+    width: 600px;
+    min-height: 450px;
+    padding: 50px;
+    margin-left: 5%;
+    margin-bottom: 10px;
+}
+
+.right-order {
+    width: 500px;
+    min-height: 500px;
+    margin-bottom: 10px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.meal-type {
+    display: flex;
+   
+    gap: 100px;
+    padding: 20px;
+    margin: 20px 20px 0;
+    background-color: rgb(230, 222, 222);
+    border-radius: 10px;
+}
+
+.meal-type div {
+    background-color: white;
+    width: 200px;
+    min-height: 60px;
+    border-radius: 5px;
+    text-align: center;
+    padding-top: 10px;
+}
+
+select {
+    width: 100%;
+    height: 45px;
+    border-radius: 8px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    margin-top: 5px;
+    font-size: 16px;
+}
+
+.order-summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 0 50px;
+    border-radius: 10px;
+    margin: 0;
+}
+
+.menu-name {
+    margin-top: 20px;
+}
+
+.button {
+    display: flex;
+    margin-top: 40px;
+    gap: 200px;
+}
+
+.cancel-btn,
+.send-btn,
+.btn-confirm {
+    width: 200px;
+    height: 50px;
+    font-weight: bold;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.cancel-btn {
+    background-color: white;
+    color: #10704f;
+    border: 1px solid #10704f;
+}
+
+.send-btn {
+    background-color: blue;
+    color: white;
+}
+
+.send-btn i,
+.btn-confirm i {
+    margin-right: 10px;
+}
+
+.cancel-btn a,
+.btn-confirm a,
+.send-btn a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.left,
+.right {
+    margin-top: 10px;
+}
+
+.h-summary {
+    margin-right: 10px;
+    color: #4f46e5;
+}
+
+.btn-confirm {
+    margin-top: 20px;
+    width: 100%;
+    color: red;
+    background-color: rgb(229, 231, 245);
+}
+
+body a {
+    text-decoration: none;
+}

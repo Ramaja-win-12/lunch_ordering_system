@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="all.min.css">
+    <style>
+
+body {
+    font-family: 'Inter', 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top left, rgba(255,255,255,0.15), transparent 18%),
+                radial-gradient(circle at bottom right, rgba(99,102,241,0.2), transparent 20%),
+                linear-gradient(135deg, #4f46e5 0%, #9333ea 45%, #3b82f6 100%);
+    color: #111827;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 15% 20%, rgba(255,255,255,0.2), transparent 12%),
+                radial-gradient(circle at 80% 10%, rgba(255,255,255,0.12), transparent 15%),
+                radial-gradient(circle at 85% 80%, rgba(255,255,255,0.08), transparent 16%);
+    opacity: 0.8;
+}
+
+.main {
+    position: relative;
+    z-index: 1;
+    padding: 38px 26px 48px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+h2 {
+    margin-bottom: 28px;
+    color: #eef2ff;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-shadow: 0 10px 30px rgba(15,23,42,0.18);
+}
+
+.dashboard-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 32px;
+    justify-content: center;
+}
+
+.dashboard-links button {
+    padding: 16px 28px;
+    border: 1px solid transparent;
+    background: rgba(255,255,255,0.12);
+    color: #f8fafc;
+    font-size: 17px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    box-shadow: 0 15px 35px rgba(15,23,42,0.12);
+    font-weight: 700;
+    backdrop-filter: blur(10px);
+}
+
+.dashboard-links button i {
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.dashboard-links button:hover,
+.dashboard-links button.active {
+    background: linear-gradient(135deg, rgba(59,130,246,0.95), rgba(16,185,129,0.95));
+    border-color: rgba(255,255,255,0.28);
+    transform: translateY(-2px);
+}
+
+.section {
+    display: none;
+    animation: fadeIn 0.4s ease both;
+}
+
+.section.active {
+    display: block;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    color: #1f2937;
+    font-weight: 700;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 14px 16px;
+    margin: 0;
+    border-radius: 14px;
+    border: 1px solid rgba(148,163,184,0.45);
+    font-size: 16px;
+    background: rgba(255,255,255,0.95);
+    box-shadow: inset 0 1px 3px rgba(15,23,42,0.08);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
+}
+
+button.action {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    padding: 14px 22px;
+    border: none;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    transition: all 0.25s ease;
+    box-shadow: 0 14px 35px rgba(37,99,235,0.22);
+}
+
+#card_report button.action {
+    margin-top: 18px;
+}
+
+button.action:hover {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 45px rgba(37,99,235,0.25);
+}
+
+button.action:disabled {
+   
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+#announcementSection {
+    background: rgba(255,255,255,0.96);
+    padding: 42px;
+    border-radius: 24px;
+    box-shadow: 0 24px 70px rgba(15,23,42,0.12);
+    margin-bottom: 32px;
+    border: 1px solid rgba(255,255,255,0.7);
+}
+
+#card_ann,
+#card_report,
+#card_anno,
+#report_ann {
+    background: rgba(255,255,255,0.96);
+    padding: 30px;
+    border-radius: 24px;
+    margin-bottom: 26px;
+    box-shadow: 0 18px 45px rgba(15,23,42,0.08);
+    border: 1px solid rgba(148,163,184,0.18);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#card_ann:hover,
+#card_report:hover,
+#card_anno:hover,
+#report_ann:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 65px rgba(15,23,42,0.15);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -50px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: rgba(59,130,246,0.18);
+    filter: blur(16px);
+    pointer-events: none;
+}
+
+#card_anno::before {
+    background: rgba(16,185,129,0.18);
+}
+
+#report_ann::before {
+    background: rgba(16,185,129,0.14);
+}
+
+#main_cont {
+    background: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 100%);
+    padding: 40px 40px 36px;
+    color: #f8fafc;
+    border-radius: 28px;
+    box-shadow: 0 24px 70px rgba(15,23,42,0.22);
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+}
+
+#main_cont::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: -40px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    filter: blur(22px);
+}
+
+#main_cont h2 {
+    margin-bottom: 0;
+}
+
+#main_cont p {
+    margin: 8px 0 0;
+    color: rgba(248,250,252,0.86);
+}
+
+#report_ann {
+    border-top: 5px solid #16a34a;
+}
+
+#card_anno {
+    border-top: 5px solid #2563eb;
+}
+
+#report_ann h3,
+#card_anno h3,
+#card_ann h3,
+#card_report h3 {
+    margin-top: 0;
+    color: #111827;
+}
+
+#card_ann p,
+#card_report p,
+#card_anno p,
+#report_ann p,
+#card_ann small,
+#card_anno small,
+#report_ann small {
+    color: #475569;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(15,23,42,0.08);
+}
+
+table th, table td {
+    padding: 16px 18px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+table th {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+table tr:hover {
+    background-color: rgba(59,130,246,0.08);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+::selection {
+    background: rgba(99,102,241,0.28);
+    color: #111827;
+}
+
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        
+    <div id="main_cont">
+    <h2>Admin Dashboard</h2> 
+<div class="dashboard-links">
+    
+        <button id="announcementTab" class="active" type="button" onclick="showSection('announcementSection')">
+        <i class="fas fa-bullhorn"></i> Announcement
+        </button>
+
+        <button id="reportTab" type="button" onclick="showSection('reportSection')">
+           <i class="fas fa-chart-line"></i> Reports
+        </button>
+    </div>
+
+</div>
+   
+    <div id="announcementSection" class="section active">
+        <div class="card" id="card_ann">
+            <h3>Generate Announcement</h3>
+
+            <label>Title</label>
+            <input type="text" id="title" placeholder="Announcement title">
+
+            <label>Message</label>
+            <textarea rows="4" id="message" placeholder="Announcement message"></textarea>
+
+            <p><strong>Note:</strong> Expired after 8 days</p>
+
+            <button id="postBtn" class="action">Post Announcement</button>
+        </div>
+
+        <div class="card" id="card_anno">
+            <h3>View Announcements</h3>
+
+           
+        </div>
+    </div>
+    
+
+    <div id="reportSection" class="section">
+        <div class="card" id="card_report">
+            <h3>Generate Report</h3>
+
+            <label>Report Type</label>
+            <select id="reportType">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="semiannually">Semi Annually</option>
+                <option value="annually">Annually</option>
+            </select>
+
+            <button id="reportBtn" class="action">Generate Report</button>
+        </div>
+
+        <div class="card" id="report_ann">
+            <h3>View Report</h3>
+            <p id="reportStatus">report display</p>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+function showSection(sectionId) {
+    document.getElementById('announcementSection').classList.remove('active');
+    document.getElementById('reportSection').classList.remove('active');
+    document.getElementById('announcementTab').classList.remove('active');
+    document.getElementById('reportTab').classList.remove('active');
+
+    document.getElementById(sectionId).classList.add('active');
+    const activeButton = sectionId === 'reportSection' ? 'reportTab' : 'announcementTab';
+    document.getElementById(activeButton).classList.add('active');
+}
+
+// POST ANNOUNCEMENT — persist to announcements.json via PHP endpoint
+document.getElementById("postBtn").addEventListener("click", async function (){
+    const titleEl = document.getElementById("title");
+    const messageEl = document.getElementById("message");
+    const title = (titleEl.value || '').trim();
+    const message = (messageEl.value || '').trim();
+    if (!title || !message) {
+        alert("Please fill all fields");
+        return;
+    }
+
+    const payload = { title, message };
+    const btn = document.getElementById('postBtn');
+    btn.disabled = true;
+
+    try {
+        const res = await fetch('save_announcement.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || 'Server error');
+
+        // refresh admin view from storage
+        await loadAdminAnnouncements();
+
+        // clear inputs
+        titleEl.value = '';
+        messageEl.value = '';
+
+    } catch (err) {
+        console.error('Save announcement failed', err);
+        alert('Failed to save announcement. Check console for details.');
+    } finally {
+        btn.disabled = false;
+    }
+
+});
+
+// helper: escape HTML
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c]; }); }
+
+// Load and render all announcements for admin (including expired)
+async function loadAdminAnnouncements(){
+    const container = document.getElementById('card_anno');
+    container.innerHTML = '<h3>View Announcements</h3><p style="color:#6b7a80">Loading...</p>';
+    try{
+        const res = await fetch('announcements.json', {cache: 'no-store'});
+        if (!res.ok) throw new Error('Failed to load');
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) {
+            container.innerHTML = '<h3>View Announcements</h3><p>No announcements yet.</p>';
+            return;
+        }
+
+        data.sort((a,b)=> (b.date || '').localeCompare(a.date || ''));
+        const today = new Date().toISOString().split('T')[0];
+        const rows = data.map(a => {
+            const expired = a.expire && a.expire < today;
+            return `\n                <div style="padding:10px;border-bottom:1px solid #eee">\n                  <p style="margin:0"><strong>${escapeHtml(a.title)}</strong> ${expired?'<small style="color:#c0392b">(expired)</small>':''}</p>\n                  <small style="color:#6b7a80">Posted: ${escapeHtml(a.date||'')} • Expire: ${escapeHtml(a.expire||'')}</small>\n                  <p style="margin:6px 0 0">${escapeHtml(a.message)}</p>\n                </div>\n            `;
+        }).join('');
+
+        container.innerHTML = '<h3>View Announcements</h3>' + rows;
+    }catch(err){
+        console.error('Load announcements failed', err);
+        container.innerHTML = '<h3>View Announcements</h3><p style="color:#c0392b">Failed to load announcements.</p>';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function(){ loadAdminAnnouncements(); });
+
+// Unified report fetcher — renders into the View Report div (#report_ann)
+// We'll fetch orders from `api/orders.php?action=get_all_orders` and render client-side.
+// Attach a stable click handler that uses the helper functions below.
+document.getElementById('reportBtn').addEventListener('click', async function(){
+    const btn = document.getElementById('reportBtn');
+    btn.disabled = true;
+    document.getElementById('reportStatus').textContent = 'Loading...';
+    const orders = await fetchAllOrders();
+    btn.disabled = false;
+    document.getElementById('reportStatus').textContent = '';
+    renderReportFromOrders(orders, document.getElementById('reportType').options[document.getElementById('reportType').selectedIndex].text);
+});
+
+// Render orders into the report area according to selected period
+function renderReportFromOrders(allOrders, label) {
+    const type = document.getElementById('reportType').value;
+    const now = new Date();
+
+    function inRange(dateStr) {
+        if (!dateStr) return false;
+        const d = new Date(dateStr);
+        if (isNaN(d)) return false;
+
+        if (type === 'daily') {
+            return d.toDateString() === now.toDateString();
+        }
+        if (type === 'weekly') {
+            const oneWeekAgo = new Date(); oneWeekAgo.setDate(now.getDate() - 7);
+            return d >= oneWeekAgo && d <= now;
+        }
+        if (type === 'monthly') {
+            return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+        }
+        if (type === 'quarterly') {
+            const q = Math.floor(now.getMonth()/3);
+            const start = new Date(now.getFullYear(), q*3, 1);
+            const end = new Date(now.getFullYear(), q*3 + 3, 0, 23,59,59);
+            return d >= start && d <= end;
+        }
+        if (type === 'semiannually') {
+            const half = (now.getMonth() < 6) ? 0 : 6;
+            const start = new Date(now.getFullYear(), half, 1);
+            const end = new Date(now.getFullYear(), half + 6, 0,23,59,59);
+            return d >= start && d <= end;
+        }
+        if (type === 'annually') {
+            return d.getFullYear() === now.getFullYear();
+        }
+        return false;
+    }
+
+    const filtered = Array.isArray(allOrders) ? allOrders.filter(o => inRange(o.order_date || o.created_at || o.order_date_time || '')) : [];
+
+    let output = `<div style="display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px"><h3 style="margin:0">${label} Orders</h3><div><button id="exportPdfBtn" class="action" style="margin-right:8px;display:none">Export PDF</button><button id="printBtn" class="action" style="display:none">Print</button></div></div>`;
+
+    if (!filtered || filtered.length === 0) {
+        output += '<p>No orders for selected period.</p>';
+        document.getElementById('report_ann').innerHTML = output;
+        return;
+    }
+
+    output += `<table><thead><tr><th>Order ID</th><th>User</th><th>Menu</th><th>Status</th><th>Date</th></tr></thead><tbody>`;
+    filtered.forEach(item => {
+        output += `<tr><td>${escapeHtml(item.order_id || '')}</td><td>${escapeHtml(item.username || item.name || '')}</td><td>${escapeHtml(item.menu_name || '')}</td><td>${escapeHtml(item.order_status || '')}</td><td>${escapeHtml(item.order_date || item.created_at || '')}</td></tr>`;
+    });
+    output += `</tbody></table>`;
+
+    document.getElementById('report_ann').innerHTML = output;
+
+    // show export/print buttons and attach handlers
+    const exportBtn = document.getElementById('exportPdfBtn');
+    const printBtn = document.getElementById('printBtn');
+    exportBtn.style.display = 'inline-block';
+    printBtn.style.display = 'inline-block';
+
+    exportBtn.onclick = exportReportToPdf;
+    printBtn.onclick = printReportArea;
+}
+
+// Export report area to PDF using html2canvas + jsPDF
+async function exportReportToPdf() {
+    try {
+        const el = document.getElementById('report_ann');
+        const canvas = await html2canvas(el, { scale: 2 });
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jspdf.jsPDF('p', 'mm', 'a4');
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        const imgWidth = pageWidth - 20; // margins
+        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+        pdf.addImage(imgData, 'PNG', 10, 10, imgWidth, imgHeight);
+        pdf.save('report.pdf');
+    } catch (err) {
+        console.error('Export PDF failed', err);
+        alert('Failed to generate PDF. See console for details.');
+    }
+}
+
+// Print only the report area by opening a new window
+function printReportArea() {
+    const el = document.getElementById('report_ann');
+    const w = window.open('', '_blank');
+    const style = `
+        <style> body{font-family:Arial,Helvetica,sans-serif;padding:20px;color:#111}
+        table{width:100%;border-collapse:collapse}
+        th,td{padding:8px;border:1px solid #ddd;text-align:left}
+        th{background:#f4f4f4}
+        </style>`;
+    w.document.write('<html><head><title>Report</title>' + style + '</head><body>' + el.innerHTML + '</body></html>');
+    w.document.close();
+    w.focus();
+    setTimeout(()=>{ w.print(); w.close(); }, 300);
+}
+
+// load all orders once for convenience — used by the Generate flow
+async function fetchAllOrders() {
+    try {
+        const res = await fetch('api/orders.php?action=get_all_orders', { credentials: 'same-origin' });
+        if (!res.ok) throw new Error('Failed to fetch orders: ' + res.status);
+        const data = await res.json();
+        return data.orders || [];
+    } catch (err) {
+        console.error('Fetch orders failed', err);
+        return [];
+    }
+}
+
+// load announcements already handled earlier
+
+</script>
+
+<!-- libs for export to PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>

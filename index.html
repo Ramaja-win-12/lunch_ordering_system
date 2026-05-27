@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Office Lunch Ordering</title>
+  <link rel="stylesheet" href="all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-4nf0qfQlu4N+is7m+Gg0cw4nYP6Mx2b4k3T6s5sR4/Y6lUQm6ZPZpS3Q+0ktL5N2X+3VjE0JL0vMt1pR8w8K7w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --accent: #0ea06f;
+      --accent-dark: #0b7a54;
+      --muted: #6b7a80;
+      --card: #ffffff;
+      --bg: #f5faf7;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: #123;
+    }
+
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      box-shadow: 0 8px 30px rgba(10, 30, 20, 0.08);
+      z-index: 40;
+      gap: 18px;
+    }
+
+    header .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    header .user-info {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      white-space: nowrap;
+    }
+
+    #main_content {
+      margin: 110px auto 40px;
+      max-width: 1100px;
+      padding: 0 20px;
+      width: min(100%, 1100px);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .features {
+      display: grid;
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .features .section-header {
+      display: grid;
+      gap: 8px;
+      max-width: 660px;
+    }
+
+    .features .section-header h2 {
+      margin: 0;
+      font-size: clamp(2rem, 2.8vw, 2.8rem);
+      color: #072b22;
+    }
+
+    .features .section-header p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 14px 30px rgba(20, 40, 80, 0.05);
+      border: 1px solid rgba(14, 160, 120, 0.08);
+    }
+
+    .feature-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.13rem;
+      color: #0d4a33;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: #4b5d63;
+      line-height: 1.7;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(20, 40, 80, 0.08);
+    }
+
+    .left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .left h2 {
+      margin: 0 0 14px;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      color: #072b22;
+      line-height: 1.02;
+    }
+
+    .lead {
+      color: var(--muted);
+      margin: 0 0 20px;
+      font-size: 1.03rem;
+      max-width: 760px;
+      line-height: 1.7;
+    }
+
+    ul {
+      margin: 0 0 0 18px;
+      padding: 0;
+      color: #345;
+      list-style: disc inside;
+      line-height: 1.8;
+    }
+
+    .cta {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      border: 1px solid transparent;
+      min-height: 44px;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(14, 84, 58, 0.12);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn.ghost {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--accent-dark);
+      border-color: rgba(11, 122, 84, 0.18);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .login-card .field {
+      margin-bottom: 16px;
+    }
+
+    .login-card label {
+      display: block;
+      font-weight: 700;
+      color: #234;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .login-card input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #e6eef4;
+      font-size: 1rem;
+      background: #fbfeff;
+    }
+
+    .input-group {
+      position: relative;
+      border: 1px solid #e6eef4;
+      border-radius: 12px;
+      background: #fbfeff;
+      overflow: hidden;
+    }
+
+    .input-group .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .input-group input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 12px 12px 12px 42px;
+      font-size: 1rem;
+    }
+
+    .input-group .icon-button {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      font-size: 1rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-card form button,
+    .login-card form a {
+      width: auto;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding: 26px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        padding: 0 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-wrap: wrap;
+        justify-content: center;
+        height: auto;
+        padding: 16px 20px;
+      }
+
+      header .user-info {
+        width: 100%;
+        text-align: center;
+        opacity: 0.9;
+      }
+
+      #main_content {
+        margin-top: 140px;
+        padding: 0 18px;
+      }
+
+      .cta {
+        justify-content: stretch;
+      }
+    }
+
+    @media (max-width: 540px) {
+      #main_content {
+        margin-top: 150px;
+        padding: 0 14px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .left h2 {
+        font-size: 2rem;
+      }
+
+      .lead {
+        font-size: 0.98rem;
+      }
+
+      .cta {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .login-card form > div[style] {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px;
+      }
+
+      .login-card form > div[style] a {
+        margin-left: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="logo">L</div><h1>Office Lunch Ordering</h1></div>
+    <div class="user-info">Easy ordering for staff • Secure</div>
+  </header>
+
+  <main id="main_content">
+    <section class="hero">
+      <div class="left card">
+        <h2>Order lunch the easy way</h2>
+        <p class="lead">Choose daily menus, pick your role (employee/student), and submit orders quickly from your desk.</p>
+        <ul>
+          <li>Login to place orders for the day</li>
+          <li>Register if you don't have an account</li>
+          <li>Choose menu by meal type and day</li>
+          <li>Confirm and finish in one click</li>
+        </ul>
+        <div class="cta">
+        
+          <button id="viewAnnouncementsBtn" class="btn ghost">View announcement</button>
+        </div>
+      </div>
+
+      <aside class="card login-card">
+        <h3 style="margin:0 0 8px">Welcome back</h3>
+        <p style="margin:0 0 12px; color:var(--muted)">Login to continue</p>
+        <form action="login.php" method="POST">
+          <div class="field">
+            <label for="name">Username</label>
+            <div class="input-group">
+              <span class="input-icon"><i class="fa-solid fa-user"></i></span>
+              <input id="name" name="username" type="text" required placeholder="Enter username">
+            </div>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-group">
+              <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+              <input id="password" name="password" type="password" required placeholder="Enter password">
+              <button id="revealPassword" type="button" class="icon-button" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <div></div>
+            <a href="forgotpassword.html" style="margin-left:10px;color:var(--muted);text-decoration:none">Forgot?</a>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button type="submit" class="btn primary">Login</button>
+            <a href="register.php" class="btn ghost">Sign up</a>
+          </div>
+          <p id="direction" style="margin-top:10px;color:#c0392b;font-weight:700">For official staff use only</p>
+        </form>
+      </aside>
+    </section>
+
+    <section class="features" id="home-section">
+      <div class="section-header">
+        <h2>Why our lunch ordering works for your team</h2>
+        <p>Built for speed, safety, and convenience — whether you're ordering from a phone, tablet, or desktop.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>Fast setup</h3>
+          <p>Register once and save your preferences so lunch ordering is ready in just a few clicks every day.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Daily menus</h3>
+          <p>Choose meals for each day and meal type, then submit orders before the deadline.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Secure login</h3>
+          <p>Login safely from any device and keep your staff order data private.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div>@2025 Lunch ordering system • All rights reserved • <a href="mailto:lunch@go.tz">lunch@go.tz</a></div>
+  </footer>
+
+  <!-- Announcement modal -->
+  <div id="announcementModal" aria-hidden="true" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);align-items:center;justify-content:center;z-index:60">
+    <div role="dialog" aria-modal="true" aria-labelledby="annTitle" style="max-width:720px;width:92%;background:#fff;border-radius:12px;padding:20px;box-shadow:0 20px 60px rgba(10,20,30,0.3);position:relative">
+      <button id="closeAnn" aria-label="Close" style="position:absolute;right:12px;top:10px;border:none;background:transparent;font-size:20px;cursor:pointer">✕</button>
+      <h3 id="annTitle" style="margin:0 0 8px">Announcements</h3>
+      <div id="annContainer" style="max-height:60vh;overflow:auto;color:#234"></div>
+      <div style="text-align:right;margin-top:12px"><button id="annCloseBtn" class="btn ghost">Close</button></div>
+    </div>
+  </div>
+
+  <script>
+    const passwordField = document.getElementById('password');
+    const revealBtn = document.getElementById('revealPassword');
+    if (revealBtn && passwordField) {
+      const eyeIcon = revealBtn.querySelector('i');
+      revealBtn.addEventListener('click', function(e){
+        e.preventDefault();
+        const isHidden = passwordField.type === 'password';
+        passwordField.type = isHidden ? 'text' : 'password';
+        eyeIcon.classList.toggle('fa-eye');
+        eyeIcon.classList.toggle('fa-eye-slash');
+      });
+    }
+
+    // Announcement modal logic
+    (function(){
+      const openBtn = document.getElementById('viewAnnouncementsBtn');
+      const modal = document.getElementById('announcementModal');
+      const annContainer = document.getElementById('annContainer');
+      const closeX = document.getElementById('closeAnn');
+      const closeBtn = document.getElementById('annCloseBtn');
+
+      function showModal(){ modal.style.display = 'flex'; modal.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; }
+      function hideModal(){ modal.style.display = 'none'; modal.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
+
+      async function loadAnnouncements(){
+        annContainer.innerHTML = '<p style="color:#6b7a80">Loading announcements...</p>';
+
+        // Try JSON file first and only show non-expired items to regular users
+        try {
+          const res = await fetch('announcements.json', {cache: 'no-store'});
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length) {
+              const todayStr = new Date().toISOString().split('T')[0];
+              const visible = data.filter(a => !a.expire || a.expire >= todayStr);
+              if (visible.length) {
+                annContainer.innerHTML = visible.map(a => `
+                  <div style="padding:10px;border-bottom:1px solid #eee">
+                    <p style="margin:0"><strong>${escapeHtml(a.title||'')}</strong></p>
+                    <small style="color:#6b7a80">${escapeHtml(a.date||'')}</small>
+                    <p style="margin:6px 0 0">${escapeHtml(a.message||'')}</p>
+                  </div>
+                `).join('');
+                return;
+              }
+            }
+          }
+        } catch(e){ /* ignore and fallback */ }
+
+        // Fallback: try to fetch admin page and extract #card_anno content (best-effort)
+        try {
+          const res = await fetch('reportadmin.html', {cache:'no-store'});
+          if (res.ok) {
+            const text = await res.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(text, 'text/html');
+            const node = doc.getElementById('card_anno') || doc.querySelector('#card_anno');
+            if (node) {
+              // Admin content may include expired items; show it only if no active announcements
+              annContainer.innerHTML = node.innerHTML;
+              return;
+            }
+          }
+        } catch(e){ /* ignore */ }
+
+        annContainer.innerHTML = '<p style="color:#6b7a80">No announcements available.</p>';
+      }
+
+      function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c]; }); }
+
+      if (openBtn) openBtn.addEventListener('click', async function(){ await loadAnnouncements(); showModal(); });
+      if (closeX) closeX.addEventListener('click', hideModal);
+      if (closeBtn) closeBtn.addEventListener('click', hideModal);
+
+      // close when clicking outside dialog
+      modal.addEventListener('click', function(e){ if (e.target === modal) hideModal(); });
+    })();
+  </script>
+</body>
+</html>

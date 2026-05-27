@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    margin: 0;
+}
+
+.main {
+    padding: 20px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+/* DASHBOARD BUTTONS */
+.dashboard-links {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.dashboard-links button {
+    padding: 15px 25px;
+    border: none;
+    background: #1e40af;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.dashboard-links button:hover {
+    background: #1d4ed8;
+}
+
+/* SECTIONS */
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+/* FORM */
+input, textarea, select {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0 15px 0;
+}
+
+button.action {
+    background: #2563eb;
+    padding: 10px 15px;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+
+    </style>
+</head>
+<body>
+
+<div class="main">
+    <h2>Admin Dashboard</h2>
+
+    <!-- DASHBOARD LINKS -->
+    <div class="dashboard-links">
+        <button onclick="showSection('announcementSection')">
+            📢 Announcement
+        </button>
+
+        <button onclick="showSection('reportSection')">
+            📊 Reports
+        </button>
+    </div>
+
+    <!-- ================= ANNOUNCEMENT SECTION ================= -->
+    <div id="announcementSection" class="section active">
+        <div class="card">
+            <h3>Generate Announcement</h3>
+
+            <label>Title</label>
+            <input type="text" placeholder="Announcement title">
+
+            <label>Message</label>
+            <textarea rows="4" placeholder="Announcement message"></textarea>
+
+            <p><strong>Note:</strong> Ita-expire baada ya siku 8</p>
+
+            <button class="action">Post Announcement</button>
+        </div>
+
+        <div class="card">
+            <h3>View Announcements</h3>
+
+            <p><strong>System Update</strong></p>
+            <small>Expire: 2026-01-25</small>
+        </div>
+    </div>
+
+    <!-- ================= REPORT SECTION ================= -->
+    <div id="reportSection" class="section">
+        <div class="card">
+            <h3>Generate Report</h3>
+
+            <label>Report Type</label>
+            <select>
+                <option>Daily</option>
+                <option>Weekly</option>
+                <option>Monthly</option>
+                <option>Half Year</option>
+                <option>Yearly</option>
+            </select>
+
+            //:::writing{variant="standard" id="68214"}//
+<button id="reportBtn" class="action">Generate Report</button>
+:::
+        </div>
+
+        <div class="card">
+            <h3>View Report</h3>
+            <p>Report results zitaonekana hapa.</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    function showSection(sectionId) {
+    document.getElementById('announcementSection').classList.remove('active');
+    document.getElementById('reportSection').classList.remove('active');
+
+    document.getElementById(sectionId).classList.add('active');
+}
+
+</script>
+:::writing{variant="standard" id="73921"}
+<script>
+document.getElementById("reportBtn").addEventListener("click", function () {
+    let type = document.querySelector("select").value;
+
+    if (type === "Daily") {
+        fetch("report.php?type=daily")
+            .then(res => res.json())
+            .then(data => {
+                let output = "<h4>Daily Orders</h4>";
+
+                if (data.length === 0) {
+                    output += "<p>No orders today</p>";
+                } else {
+                    data.forEach(item => {
+                        output += `
+                            <p>
+                                <strong>${item.name}</strong> ordered 
+                                ${item.food_name} (x${item.quantity}) 
+                                on ${item.order_date}
+                            </p>
+                        `;
+                    });
+                }
+
+                document.getElementById("report_ann").innerHTML = output;
+            });
+    }
+});
+</script>
+:::
+</body>
+</html>
